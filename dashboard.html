@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | FoodShare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo">
+        FoodShare
+    </a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('food_listings') }}">Food Listings</a>
+
+        {% if role == 'donor' %}
+            <a href="{{ url_for('add_food') }}">Add Donation</a>
+            <a href="{{ url_for('donation_requests') }}">
+                Incoming Requests
+            </a>
+        {% elif role == 'recipient' %}
+            <a href="{{ url_for('my_requests') }}">My Requests</a>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+
+<!-- MAIN DASHBOARD -->
+<main class="container">
+
+    <!-- WELCOME SECTION -->
+    <section class="dashboard-welcome">
+
+        <div>
+            <p class="welcome-label">YOUR FOODSHARE DASHBOARD</p>
+
+            <h1>Welcome, {{ name }}!</h1>
+
+            {% if role == 'donor' %}
+                <p>
+                    Your contribution can make a difference.
+                    Share surplus food and help reduce food waste.
+                </p>
+            {% else %}
+                <p>
+                    Welcome to FoodShare. Explore available food
+                    donations and connect with generous donors.
+                </p>
+            {% endif %}
+        </div>
+
+        <div class="welcome-icon">
+            🌱
+        </div>
+
+    </section>
+
+
+    <!-- ACCOUNT INFORMATION -->
+    <section class="dashboard-section">
+
+        <h2>Account Overview</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="card-icon">👤</div>
+                <h3>Account Name</h3>
+                <p>{{ name }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">📋</div>
+                <h3>Account Type</h3>
+                <p>{{ role|capitalize }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🔐</div>
+                <h3>Account Status</h3>
+
+                {% if verified %}
+                    <p>Verified</p>
+                {% else %}
+                    <p>Verification Pending</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DONOR DASHBOARD -->
+    {% if role == 'donor' %}
+
+    <section class="dashboard-section">
+
+        <h2>Donor Dashboard</h2>
+
+        <p>
+            Share your surplus food with people who need it.
+        </p>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card action-card">
+                <div class="card-icon">🍱</div>
+
+                <h3>Add Food Donation</h3>
+
+                <p>
+                    List surplus food that is available
+                    for collection.
+                </p>
+
+                <a href="{{ url_for('add_food') }}"
+                   class="btn-primary">
+                    Add Food
+                </a>
+            </div>
+
+
+            <div class="dashboard-card action-card">
+                <div class="card-icon">📦</div>
+
+                <h3>Food Listings</h3>
+
+                <p>
+                    Explore the food donations currently
+                    listed on FoodShare.
+                </p>
+
+                <a href="{{ url_for('food_listings') }}"
+                   class="btn-primary">
+                    View Listings
+                </a>
+            </div>
+
+
+            <div class="dashboard-card action-card">
+                <div class="card-icon">📩</div>
+
+                <h3>Incoming Requests</h3>
+
+                <p>
+                    View requests from recipients and
+                    manage your donations.
+                </p>
+
+                <a href="{{ url_for('donation_requests') }}"
+                   class="btn-primary">
+                    Manage Requests
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECIPIENT DASHBOARD -->
+    {% elif role == 'recipient' %}
+
+    <section class="dashboard-section">
+
+        <h2>Recipient Dashboard</h2>
+
+        <p>
+            Find available food donations and track
+            your requests.
+        </p>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card action-card">
+                <div class="card-icon">🔎</div>
+
+                <h3>Browse Food</h3>
+
+                <p>
+                    Explore available food donations
+                    shared by donors.
+                </p>
+
+                <a href="{{ url_for('food_listings') }}"
+                   class="btn-primary">
+                    Browse Donations
+                </a>
+            </div>
+
+
+            <div class="dashboard-card action-card">
+                <div class="card-icon">📋</div>
+
+                <h3>My Requests</h3>
+
+                <p>
+                    Check whether your food requests
+                    are pending, accepted or rejected.
+                </p>
+
+                <a href="{{ url_for('my_requests') }}"
+                   class="btn-primary">
+                    Track Requests
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- IMPACT SECTION -->
+    <section class="impact-section">
+
+        <div class="impact-content">
+
+            <h2>Small Actions. Big Impact.</h2>
+
+            <p>
+                FoodShare connects surplus food with people
+                who need it. Together, we can build a community
+                where less food goes to waste.
+            </p>
+
+            <a href="{{ url_for('food_listings') }}"
+               class="btn-primary">
+                Explore FoodShare
+            </a>
+
+        </div>
+
+        <div class="impact-icon">
+            🌍
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>
+        © 2026 FoodShare | Sharing Food, Spreading Hope 🌱
+    </p>
+</footer>
+
+
+</body>
+</html>

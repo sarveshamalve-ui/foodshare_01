@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incoming Requests | FoodShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo">FoodShare</a>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('add_food') }}">Add Donation</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+    <h1>Incoming Food Requests</h1>
+    <p>Manage requests from people who need your donations.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if incoming_requests %}
+        <div class="food-grid">
+            {% for item in incoming_requests %}
+                <div class="food-card">
+                    <h2>{{ item.food_name }}</h2>
+
+                    <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+                    <p><strong>Location:</strong> {{ item.location }}</p>
+                    <p><strong>Recipient:</strong> {{ item.recipient_name }}</p>
+                    <p><strong>Email:</strong> {{ item.recipient_email }}</p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status {{ item.status|lower }}">
+                            {{ item.status }}
+                        </span>
+                    </p>
+
+                    {% if item.status == 'Pending' %}
+                        <div class="request-actions">
+                            <form method="POST"
+                                  action="{{ url_for('update_request', request_id=item.id, action='accept') }}">
+                                <button type="submit" class="btn-primary">
+                                    Accept Request
+                                </button>
+                            </form>
+
+                            <form method="POST"
+                                  action="{{ url_for('update_request', request_id=item.id, action='reject') }}">
+                                <button type="submit" class="btn-danger">
+                                    Reject Request
+                                </button>
+                            </form>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No incoming requests</h2>
+            <p>Requests for your food donations will appear here.</p>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>

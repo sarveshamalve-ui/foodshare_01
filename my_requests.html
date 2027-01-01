@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests | FoodShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo">FoodShare</a>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('food_listings') }}">Browse Food</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+    <h1>My Food Requests</h1>
+    <p>Track the status of your food requests.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if requests_list %}
+        <div class="food-grid">
+            {% for item in requests_list %}
+                <div class="food-card">
+                    <h2>{{ item.food_name }}</h2>
+                    <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+                    <p><strong>Location:</strong> {{ item.location }}</p>
+                    <p><strong>Donor:</strong> {{ item.donor_name }}</p>
+
+                    <p>
+                        <strong>Request status:</strong>
+                        <span class="status {{ item.status|lower }}">
+                            {{ item.status }}
+                        </span>
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No requests yet!</h2>
+            <p>Browse available food and send your first request.</p>
+            <a href="{{ url_for('food_listings') }}" class="btn-primary">
+                Browse Food
+            </a>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>

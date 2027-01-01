@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Food | FoodShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo">FoodShare</a>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        {% if session.get('role') == 'recipient' %}
+            <a href="{{ url_for('my_requests') }}">My Requests</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+    <h1>Available Food Donations</h1>
+    <p>Explore food donations shared by our community.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if foods %}
+        <div class="food-grid">
+            {% for food in foods %}
+                <div class="food-card">
+                    <h2>{{ food.food_name }}</h2>
+                    <p><strong>Quantity:</strong> {{ food.quantity }}</p>
+                    <p><strong>Location:</strong> {{ food.location }}</p>
+                    <p><strong>Donor:</strong> {{ food.donor_name }}</p>
+                    <p><strong>Prepared:</strong> {{ food.prepared_time }}</p>
+                    <p><strong>Collect by:</strong> {{ food.collection_deadline }}</p>
+                    <p>{{ food.description }}</p>
+
+                    {% if session.get('role') == 'recipient' %}
+                        <form method="POST"
+                              action="{{ url_for('request_food', food_id=food.id) }}">
+                            <button type="submit" class="btn-primary">
+                                Request Food
+                            </button>
+                        </form>
+                    {% else %}
+                        <span class="status">Available</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No food donations available</h2>
+            <p>Please check again later.</p>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>

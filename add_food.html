@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Donation | FoodShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-container wide-form">
+
+    <a href="{{ url_for('dashboard') }}" class="logo">Food<span>Share.</span></a>
+
+    <h1>Add Food Donation 🍱</h1>
+    <p>Provide details about the surplus food you want to share.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Food Name *</label>
+        <input type="text" name="food_name" placeholder="Example: Vegetable rice" required>
+
+        <label>Quantity *</label>
+        <input type="text" name="quantity" placeholder="Example: 10 meal portions" required>
+
+        <label>Pickup Location *</label>
+        <input type="text" name="location" placeholder="Enter pickup location" required>
+
+        <label>Preparation Date and Time</label>
+        <input type="datetime-local" name="prepared_time">
+
+        <label>Collection Deadline *</label>
+        <input type="datetime-local" name="collection_deadline" required>
+
+        <label>Additional Information</label>
+        <textarea name="description" placeholder="Mention ingredients, allergens and storage information"></textarea>
+
+        <button type="submit" class="form-button">Publish Donation</button>
+
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

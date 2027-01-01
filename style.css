@@ -1,0 +1,777 @@
+
+/* =========================================
+   FOODSHARE - COMPLETE WEBSITE STYLESHEET
+========================================= */
+
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7faf7;
+    color: #263b30;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    margin-bottom: 65px;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 6%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #26734d;
+    letter-spacing: -1px;
+}
+
+.navbar div,
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar div a,
+.nav-links a {
+    color: #45574b;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar div a:hover,
+.nav-links a:hover {
+    color: #238452;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-primary {
+    display: inline-block;
+    background: #287a50;
+    color: #ffffff;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background: #195b38;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    display: inline-block;
+    background: #d74747;
+    color: #ffffff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-danger:hover {
+    background: #b82e2e;
+}
+
+
+/* =========================================
+   HOMEPAGE HERO
+========================================= */
+
+.hero {
+    min-height: 570px;
+    padding: 90px 8%;
+    background: linear-gradient(
+        120deg,
+        #e7f5e9,
+        #f5fbf5
+    );
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    color: #1e5236;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #617267;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 42%;
+    max-width: 480px;
+    border-radius: 25px;
+    object-fit: cover;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   HOMEPAGE GENERAL SECTIONS
+========================================= */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: #245e3d;
+}
+
+.section-title p {
+    color: #748278;
+    margin-top: 8px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid #e7eee8;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.feature-card h3 {
+    color: #287a50;
+    margin: 15px 0 10px;
+}
+
+.feature-card p {
+    color: #718077;
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   AUTHENTICATION PAGES
+   LOGIN AND REGISTER
+========================================= */
+
+.auth-section {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #e9f5eb, #f8fbf8);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(30, 75, 45, 0.08);
+}
+
+.auth-card h1 {
+    font-family: 'Playfair Display', serif;
+    color: #245e3d;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.auth-card > p {
+    color: #7a897f;
+    margin-bottom: 25px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-card label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #405648;
+}
+
+.auth-card input,
+.auth-card select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce6dd;
+    border-radius: 8px;
+    outline: none;
+    background: #fbfdfb;
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+    border-color: #287a50;
+    box-shadow: 0 0 0 3px rgba(40, 122, 80, 0.1);
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-card a {
+    color: #287a50;
+    font-weight: 700;
+}
+
+.auth-card .auth-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   DASHBOARD WELCOME
+========================================= */
+
+.dashboard-welcome {
+    margin-top: 45px;
+    padding: 45px;
+    min-height: 220px;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        #dff1e3,
+        #eff8ef
+    );
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.dashboard-welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #205c3b;
+    margin: 8px 0;
+}
+
+.dashboard-welcome p {
+    color: #65776a;
+}
+
+.welcome-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #348052 !important;
+}
+
+.welcome-icon {
+    font-size: 85px;
+}
+
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.dashboard-section {
+    margin-top: 45px;
+}
+
+.dashboard-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: #245e3d;
+    margin-bottom: 10px;
+}
+
+.dashboard-section > p {
+    color: #718077;
+    margin-bottom: 25px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    padding: 27px;
+    border-radius: 14px;
+    border: 1px solid #e5ede6;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(30, 75, 45, 0.08);
+}
+
+.dashboard-card .card-icon {
+    font-size: 32px;
+}
+
+.dashboard-card h3 {
+    font-size: 18px;
+    color: #2c6745;
+    margin-bottom: 8px;
+}
+
+.dashboard-card p {
+    font-size: 14px;
+    color: #77847b;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.action-card .btn-primary {
+    margin-top: auto;
+}
+
+
+/* =========================================
+   FOOD LISTINGS
+========================================= */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.food-card {
+    background: #ffffff;
+    border: 1px solid #e5e9e5;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+.food-card h2 {
+    color: #246b45;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.food-card p {
+    margin: 10px 0;
+    color: #68766c;
+    font-size: 14px;
+}
+
+.food-card button {
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   ADD FOOD FORM
+========================================= */
+
+.form-container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.form-container h1 {
+    font-family: 'Playfair Display', serif;
+    color: #245e3d;
+    margin-bottom: 25px;
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.form-container label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #455c4b;
+}
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce6dd;
+    border-radius: 8px;
+    outline: none;
+    background: #fbfdfb;
+}
+
+.form-container textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+    border-color: #287a50;
+}
+
+
+/* =========================================
+   REQUEST STATUS
+========================================= */
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #eeeeee;
+    color: #555555;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.pending {
+    background: #fff2cc;
+    color: #946200;
+}
+
+.status.accepted {
+    background: #d9f5df;
+    color: #176b35;
+}
+
+.status.rejected {
+    background: #ffe0e0;
+    color: #a32929;
+}
+
+
+/* =========================================
+   REQUEST ACTION BUTTONS
+========================================= */
+
+.request-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.request-actions form {
+    display: inline-block;
+}
+
+.request-actions button {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 30px;
+    background: #edf6ee;
+    border-radius: 14px;
+}
+
+.empty-state h2 {
+    color: #286b45;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #758278;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   FLASH MESSAGES
+========================================= */
+
+.flash-message {
+    padding: 13px 17px;
+    margin: 18px 0;
+    border-radius: 8px;
+    background: #e8f5e9;
+    color: #246b45;
+    font-size: 14px;
+    font-weight: 600;
+    border-left: 4px solid #32965a;
+}
+
+
+/* =========================================
+   IMPACT SECTION
+========================================= */
+
+.impact-section {
+    margin-top: 65px;
+    padding: 45px;
+    border-radius: 18px;
+    background: #e6f3e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.impact-content {
+    max-width: 700px;
+}
+
+.impact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #245e3d;
+    margin-bottom: 12px;
+}
+
+.impact-section p {
+    color: #65776a;
+    margin-bottom: 20px;
+}
+
+.impact-icon {
+    font-size: 75px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    padding: 25px;
+    text-align: center;
+    background: #1e4932;
+    color: #e5f1e7;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 950px) {
+
+    .dashboard-grid,
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 70px 6%;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 5%;
+    }
+
+    .navbar div,
+    .nav-links {
+        gap: 12px 18px;
+    }
+
+    .navbar div a,
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 6%;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .features-grid,
+    .dashboard-grid,
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome {
+        padding: 28px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 30px;
+    }
+
+    .welcome-icon {
+        font-size: 55px;
+    }
+
+    .impact-section {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+    }
+
+    .impact-icon {
+        font-size: 50px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .form-container {
+        padding: 25px 18px;
+    }
+
+    .request-actions {
+        flex-direction: column;
+    }
+
+    .request-actions form,
+    .request-actions button {
+        width: 100%;
+    }
+}
